@@ -1,3 +1,5 @@
+> draft, store spec version 1
+
 A store is a folder that contains installed packages and information about relationships between them.
 
 These store spec tries to satisfy the following requirements:
@@ -40,6 +42,10 @@ Local dependencies are just linked, not copy-pasted as with npm.
 ## `store.yaml`
 
 A file that contains the store graph. All keys should be sorted.
+
+### `storeSpecVersion`
+
+Specifies with which store spec is the store compatible.
 
 ### `packages[packageId].dependents`
 
