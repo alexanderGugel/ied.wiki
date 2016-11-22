@@ -33,6 +33,10 @@ E.g.: `github.com/alexGugel/ied/b246270b53e43f1dc469df0c9b9ce19bb881e932`
 
 E.g.: `registry.npmjs.org/is-array/-/is-array-1.0.1`
 
+### Local dependencies
+
+Local dependencies are just linked, not copy-pasted as with npm.
+
 ## `store.yaml`
 
 A file that contains the store graph. All keys should be sorted.
