@@ -45,6 +45,36 @@ caused issues due to a limit on the maximum possible file system path under
 Windows. ConSequently, npm 3 introduced an additional step following a
 successful package installation that flattened the dependency graph in question.
 
+Directory Structure
+-------------------
+
+The proposed symlink-based installation mechanism handles each package
+installation in an isolated manner, which is fundamentally different from the
+traditional `node_modules`-fallback based approach, in which the directory
+structure implies the dependency graph.
+
+Instead, symbolic links can be used in order to **explicitly** define
+dependencies.
+
+E.g. a dependency graph in which a depends on b and c and b, can be expressed
+using the following directory structure:
+
+```js
+[I] ~/g/s/g/a/i/sandbox (master) $ tree node_modules/
+node_modules/
+├── a
+│   └── node_modules
+│       ├── b -> ../../b
+│       └── c -> ../../c
+├── b
+└── c
+
+6 directories, 0 files
+```
+
+Installation Mechanism
+----------------------
+
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=mNhZrd1VgPs
 " target="_blank"><img src="http://img.youtube.com/vi/mNhZrd1VgPs/0.jpg"
 alt="Alexander Gugel - Node.js Live London" width="240" height="180" border="10" /></a>
