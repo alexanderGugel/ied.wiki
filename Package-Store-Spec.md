@@ -1,5 +1,3 @@
-# Package store spec
-
 A store is a folder that contains installed packages and information about relationships between them.
 
 These store spec tries to satisfy the following requirements:
@@ -10,13 +8,18 @@ These store spec tries to satisfy the following requirements:
 
 ## Store directory structure
 
-Path structure: `<package source>/<package id>`
+Path structure: `<package source>/<package id>`. The path to a package in the store is the package's ID.
 
 ### Packages from npm registry
 
 `<registry URL>/<package name>/<package version>`
 
-E.g.: `registry.npmjs.org/gulp/2.1.0`
+E.g.:
+
+```
+registry.npmjs.org/gulp/2.1.0
+registry.npmjs.org/@cycle/dom/14.1.0
+```
 
 ### Packages from git
 
@@ -29,3 +32,39 @@ E.g.: `github.com/alexGugel/ied/b246270b53e43f1dc469df0c9b9ce19bb881e932`
 `<domain>/<path to tarball>`
 
 E.g.: `registry.npmjs.org/is-array/-/is-array-1.0.1`
+
+## `store.yaml`
+
+A file that contains the store graph.
+
+## `packages[packageId].dependents`
+
+A dictionary that shows what packages are dependent on each of the package from the store. The dependent packages can be other packages from the store, or packages that use the store to install their dependencies.
+
+For example, `pnpm` has a dependency on `npm` and `semver`. But `semver` is also a dependency of `npm`. It means that after installation, the `store.yaml` would have connections like this in the `dependents` property:
+
+```yaml
+packages:
+  registry.npmjs.org/semver/5.3.0: 
+    dependents:
+      - /home/john_smith/src/pnpm
+      - registry.npmjs.org/npm/3.10.2
+  registry.npmjs.org/npm@3.10.2:
+    dependents:
+      - /home/john_smith/src/pnpm
+```
+
+## `packages[packageId].dependencies`
+
+A dictionary that is the opposite of `dependents`. However, it contains not just a list of dependency names but a map of the dependencies to their exact resolved ID.
+
+```yaml
+packages:
+  /home/john_smith/src/pnpm:
+    dependencies:
+      semver: registry.npmjs.org/semver/5.3.0
+      npm: registry.npmjs.org/npm/3.10.2
+  registry.npmjs.org/npm@3.10.2:
+    dependencies:
+      semver: registry.npmjs.org/semver/5.3.0
+```
