@@ -76,6 +76,12 @@ node_modules/
 " target="_blank"><img src="http://img.youtube.com/vi/mNhZrd1VgPs/0.jpg"
 alt="Alexander Gugel - Node.js Live London" width="240" height="180" border="10" /></a>
 
+Linking packages instead of copying gives several advantages:
+
+1. packages can be shared between several projects
+2. the structure of node_modules is the same as the structure of the dependency tree
+3. there are no long path names in node_modules (there is a limit on the path length on Windows)
+
 Installation Mechanism
 ----------------------
 
