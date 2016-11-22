@@ -78,3 +78,16 @@ alt="Alexander Gugel - Node.js Live London" width="240" height="180" border="10"
 
 Installation Mechanism
 ----------------------
+
+The following section outlines a "MVP" installation mechanism. The goal is not
+to focus on the underlying logic of the used resolvers (such as GitHub, npm,
+tarball, etc.), but to describe handling of circular dependencies and other edge
+cases that might arise from using the proposed algorithm.
+
+Installing dependencies is by definition a recursive problem. A dependency
+depends on **n** dependencies that might themselves depend on more dependencies.
+Including, but not limited to the dependency itself or an "ancestor" dependency.
+
+An "ancestor" dependency is a dependency that (implicitly) depends on a the
+current dependency, thus causing a circular dependency.
+
