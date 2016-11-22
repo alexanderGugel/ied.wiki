@@ -49,6 +49,7 @@ registry.node-modules.io/@wmhilton/log/1.1.0
 `<git URL domain>/<git path>/<commit hash>`
 or
 `<git URL domain>/<git path>/<annotated tag>`
+> Is it OK to use git tags? Git tags are mutable. Someone can tag a different commit
 
 E.g.: `github.com/alexGugel/ied/b246270b53e43f1dc469df0c9b9ce19bb881e932`
 
