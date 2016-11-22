@@ -35,9 +35,9 @@ E.g.: `registry.npmjs.org/is-array/-/is-array-1.0.1`
 
 ## `store.yaml`
 
-A file that contains the store graph.
+A file that contains the store graph. All keys should be sorted.
 
-## `packages[packageId].dependents`
+### `packages[packageId].dependents`
 
 A dictionary that shows what packages are dependent on each of the package from the store. The dependent packages can be other packages from the store, or packages that use the store to install their dependencies.
 
@@ -54,7 +54,7 @@ packages:
       - /home/john_smith/src/pnpm
 ```
 
-## `packages[packageId].dependencies`
+### `packages[packageId].dependencies`
 
 A dictionary that is the opposite of `dependents`. However, it contains not just a list of dependency names but a map of the dependencies to their exact resolved ID.
 
@@ -62,8 +62,8 @@ A dictionary that is the opposite of `dependents`. However, it contains not just
 packages:
   /home/john_smith/src/pnpm:
     dependencies:
-      semver: registry.npmjs.org/semver/5.3.0
       npm: registry.npmjs.org/npm/3.10.2
+      semver: registry.npmjs.org/semver/5.3.0
   registry.npmjs.org/npm@3.10.2:
     dependencies:
       semver: registry.npmjs.org/semver/5.3.0
