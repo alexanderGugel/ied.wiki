@@ -42,7 +42,7 @@ directory.
 npm exploits this implementation by creating nested dependency graphs.
 Especially npm 2 famously created deeply nested `node_modules` directories that
 caused issues due to a limit on the maximum possible file system path under
-Windows. ConSequently, npm 3 introduced an additional step following a
+Windows. Consequently, npm 3 introduced an additional step following a
 successful package installation that flattened the dependency graph in question.
 
 Directory Structure
