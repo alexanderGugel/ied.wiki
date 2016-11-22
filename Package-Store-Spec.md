@@ -8,6 +8,16 @@ These store spec tries to satisfy the following requirements:
 2. the store structure should guarantee that two different packages cannot have the same path.
 3. the destination path of a package should be known after the resolve step (before fetch).
 
+## Store location
+
+### Global store
+
+A global store should be located at `~/.store/<version>` by default.
+
+### Dedicated store
+
+A dedicated store should be at `node_modules/.store`.
+
 ## Store directory structure
 
 Path structure: `<package source>/<package id>`. The path to a package in the store is the package's ID.
@@ -78,3 +88,15 @@ packages:
     dependencies:
       semver: registry.npmjs.org/semver/5.3.0
 ```
+
+## `.modules.yaml`
+
+In order to disallow the usage of different stores from the same node_modules, the `.modules.yaml` file contains information about the origin of packages. This file is required only in node_modules that are outside of the store and has to be in the root of the node_modules folder.
+
+### `storePath`
+
+Has the absolute path to the store that is used for installing the dependencies.
+
+### `packageManager`
+
+Has the name of the package manager that was used for installing the dependencies.
