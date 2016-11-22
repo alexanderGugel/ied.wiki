@@ -105,3 +105,11 @@ Known issues
 Many widely used and popular Node projects are pluggable (babel, eslint, etc). By default, Node.js uses the real paths of the modules. So `__dirname` and `__filename` will always be the same, for any of the symlinked packages. This is fine, with a traditional node_modules that has directories, not symlinks. However, when all the packages are in a store and node_modules has only symlinks, packages can't find their plugins.
 
 Luckily, starting from v6.3.0, Node.js has a CLI option to preserve symlinks when resolving modules ([--preserve-symlinks](https://nodejs.org/api/cli.html#cli_preserve_symlinks)).
+
+### Nested dependency tree
+
+npm@3 flattens the dependencies in node_modules. As a consequence, packages get available via require, when they shouldn't be. Lets say `a` depends on `b` and `b` on `c`. In that case in the node_modules of `a`, both `b` and `c` will be in the root. As a consequence, `require('c')` will work in `a`, even though `a` does not depend on `c`.
+
+Symlinked node_modules don't have to be flat. They have the natural nested structure and as a consequence, only packages that are really in the dependencies are accessible.
+
+Unfortunately though, some packages intentionally or not but rely on the flat node_modules structure created by npm@3. Such packages won't work with a symlinked node_modules.
