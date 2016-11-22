@@ -97,3 +97,11 @@ Including, but not limited to the dependency itself or an "ancestor" dependency.
 An "ancestor" dependency is a dependency that (implicitly) depends on a the
 current dependency, thus causing a circular dependency.
 
+Known issues
+------------
+
+### Plugins
+
+Many widely used and popular Node projects are pluggable (babel, eslint, etc). By default, Node.js uses the real paths of the modules. So `__dirname` and `__filename` will always be the same, for any of the symlinked packages. This is fine, with a traditional node_modules that has directories, not symlinks. However, when all the packages are in a store and node_modules has only symlinks, packages can't find their plugins.
+
+Luckily, starting from v6.3.0, Node.js has a CLI option to preserve symlinks when resolving modules ([--preserve-symlinks](https://nodejs.org/api/cli.html#cli_preserve_symlinks)).
