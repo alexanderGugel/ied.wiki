@@ -49,7 +49,7 @@ registry.node-modules.io/@wmhilton/log/1.1.0
 `<git URL domain>/<git path>/<commit hash>`
 or
 `<git URL domain>/<git path>/<annotated tag>`
-> Is it OK to use git tags? Git tags are mutable. Someone can tag a different commit
+> zkochan: Is it OK to use git tags? Git tags are mutable. Someone can tag a different commit
 
 E.g.: `github.com/alexGugel/ied/b246270b53e43f1dc469df0c9b9ce19bb881e932`
 
@@ -69,12 +69,12 @@ E.g.: `registry.npmjs.org/is-array/-/is-array-1.0.1`
 
 Local dependencies are symlinked in a Windows/MacOS/Linux compatible way, not copy-pasted as with npm.
 
-
 ## `store.yaml`
 
 A file that contains the store graph. All keys should be sorted.
 
 > Question: What parts of this file are redundant to the information that could be derived by walking the symlink tree? If the store.yaml and filesystem contain conflicting information, how do we resolve the corruption?
+> zkochan: the `dependents` part. I'd say the store.yaml is the single place of truth and if in the filesystem something does not match, we can force-update it.
 
 ### `storeSpecVersion`
 
@@ -117,6 +117,7 @@ packages:
 In order to disallow the usage of different stores from the same node_modules, the `.modules.yaml` file contains information about the origin of packages. This file is required only in node_modules that are outside of the store and has to be in the root of the node_modules folder.
 
 > Can you explain what you mean? I don't get it
+> zkochan: Lets say you have two stores: X and Y. And you have a package - A. You installed the dependencies of A using the X store. Now you don't want to install other dependencies using store Y. You want all the dependencies in A's node_modules to be from the same store.
 
 ### `storePath`
 
@@ -127,3 +128,4 @@ Has the absolute path to the store that is used for installing the dependencies.
 Has the name of the package manager that was used for installing the dependencies.
 
 > you mean like 'ied' or 'pnpm'?
+> zkochan: yes, maybe even the version of it, like ied@1.0.1
