@@ -72,9 +72,9 @@ node_modules/
 6 directories, 0 files
 ```
 
-Installation Mechanism
-----------------------
-
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=mNhZrd1VgPs
 " target="_blank"><img src="http://img.youtube.com/vi/mNhZrd1VgPs/0.jpg"
 alt="Alexander Gugel - Node.js Live London" width="240" height="180" border="10" /></a>
+
+Installation Mechanism
+----------------------
